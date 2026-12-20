@@ -1,16 +1,19 @@
 # Pencarian Katalog Film & Benchmark Kompleksitas Algoritma
 
-Aplikasi web sederhana untuk mensimulasikan fitur pencarian judul film pada katalog *streaming* (*The Movies Dataset*, 45.460 film) sekaligus membandingkan performa empiris **Linear Search (Iteratif)** dan **Binary Search (Rekursif)** menggunakan **Strategy Pattern** dan **Merge Sort Manual**.
+**Mata Kuliah:** Analisis Kompleksitas Algoritma  
+**Nomor Soal (Bank Soal):** `5`
+
+Aplikasi web sederhana untuk mensimulasikan fitur pencarian judul film pada katalog *streaming* (*The Movies Dataset*, dengan 45.460 film valid) sekaligus membandingkan performa empiris **Linear Search (Iteratif)** dan **Binary Search (Rekursif)** menggunakan **Strategy Pattern** dan **Merge Sort Manual**.
 
 > **User Story:**  
-> *"Sebagai pengguna aplikasi streaming, saya ingin mencari film berdasarkan title dari 45.460 film, sehingga saya bisa memastikan film yang dicari tersedia di katalog."*
+> *"Sebagai pengguna aplikasi streaming, saya ingin mencari film berdasarkan title dari 45.000 film, sehingga saya bisa memastikan film yang dicari tersedia di katalog."*
 
 ---
 
 ## Fitur Utama
 
-1. **Import Dataset Asli (`kaggle.com/datasets/rounakbanik/the-movies-dataset`)**
-   * Mem-parsing file CSV secara mandiri (*RFC 4180 compliant*, aman terhadap baris baru di dalam tanda kutip).
+1. **Import Dataset Asli — [The Movies Dataset (Kaggle)](https://www.kaggle.com/datasets/rounakbanik/the-movies-dataset)**
+   * Mem-parsing file `movies_metadata.csv` secara mandiri (*RFC 4180 compliant*, aman terhadap baris baru di dalam tanda kutip).
    * Mengekstrak kolom wajib `title` beserta kolom pendukung `genres` dan `popularity`.
 2. **Implementasi Algoritma Mandiri (Tanpa Fungsi Bawaan)**
    * **Linear Search (Iteratif):** Memindai data secara sekuensial tanpa memerlukan data terurut.
@@ -31,11 +34,10 @@ Aplikasi web sederhana untuk mensimulasikan fitur pencarian judul film pada kata
 
 ```text
 tubes-aka-film/
-├── .gitignore
 ├── README.md
 ├── index.html
 ├── styles.css
-├── movies_metadata.csv        # Dataset asli (diabaikan oleh Git via .gitignore)
+├── movies_metadata.csv        # Dataset asli (Diunduh terlebih dahulu melalui link [The Movies Dataset (Kaggle)] )
 └── js/
     ├── csvParser.js           # Parser CSV mandiri (ekstraksi title, genres, popularity)
     ├── mergeSort.js           # Implementasi Merge Sort manual (non-destruktif)
@@ -49,11 +51,11 @@ tubes-aka-film/
 
 ## Cara Menjalankan Aplikasi
 
-Aplikasi ini dibangun dengan HTML, CSS, dan JavaScript murni (*vanilla*) tanpa memerlukan instalasi *dependency* atau proses *build*.
+Aplikasi ini dibangun dengan HTML, CSS, dan JavaScript murni tanpa memerlukan instalasi *dependency* atau proses *build*.
 
-1. **Unduh Dataset:** Pastikan file `movies_metadata.csv` dari *The Movies Dataset* (Kaggle) tersedia di perangkat Anda.
+1. **Unduh Dataset:** Pastikan file `movies_metadata.csv` dari [The Movies Dataset (Kaggle)](https://www.kaggle.com/datasets/rounakbanik/the-movies-dataset) tersedia di perangkat Anda.
 2. **Buka Aplikasi:**
-   * Buka langsung file `index.html` melalui browser modern (Chrome, Edge, Firefox) dengan klik ganda, **atau**
+   * Buka langsung file `index.html` melalui browser, **atau**
    * Jalankan melalui *local server* seperti ekstensi **Live Server** di VS Code.
 3. **Muat Dataset:** Klik input file pada bagian **1. Sumber Dataset Film** dan pilih `movies_metadata.csv`. Aplikasi akan otomatis mem-parsing data dan menjalankan *Merge Sort* awal.
 4. **Uji Pencarian Katalog:** Masukkan judul film (atau klik **Acak Judul**), pilih mode algoritma pada *dropdown*, lalu klik **Cari Film** untuk melihat hasil beserta jumlah langkah perbandingannya.
@@ -63,17 +65,35 @@ Aplikasi ini dibangun dengan HTML, CSS, dan JavaScript murni (*vanilla*) tanpa m
 
 ## Ringkasan Kompleksitas Algoritma
 
-| Algoritma | Best Case | Average Case | Worst Case | Prasyarat Data |
-| :--- | :---: | :---: | :---: | :--- |
-| **Linear Search (Iteratif)** | $O(1)$ | $O(n)$ | $O(n)$ | Tidak perlu terurut |
-| **Binary Search (Rekursif)** | $O(1)$ | $O(\log n)$ | $O(\log n)$ | Wajib terurut berdasarkan `title` |
-| **Merge Sort Manual** *(Preprocessing)* | $O(n \log n)$ | $O(n \log n)$ | $O(n \log n)$ | — |
+| Algoritma | Best Case | Average Case | Worst Case | Kompleksitas Ruang | Prasyarat Data |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Linear Search (Iteratif)** | $O(1)$ | $O(n)$ | $O(n)$ | $O(1)$ | Tidak perlu terurut |
+| **Binary Search (Rekursif)** | $O(1)$ | $O(\log n)$ | $O(\log n)$ | $O(\log n)$ *(call stack)* | Wajib terurut berdasarkan `title` |
+| **Merge Sort Manual** *(Preprocessing)* | $O(n \log n)$ | $O(n \log n)$ | $O(n \log n)$ | $O(n)$ *(auxiliary buffer)* | — |
+
+---
+
+## Ringkasan Mini ADR (Architecture Decision Record)
+
+**Konteks:**  
+Aplikasi *streaming* mengelola katalog sekitar 45.000 judul film. *Binary Search* menawarkan pencarian $O(\log n)$, tetapi mensyaratkan data terurut yang membutuhkan biaya awal *Merge Sort* sebesar $O(n \log n)$. Sebaliknya, *Linear Search* langsung berjalan tanpa *sorting*, tetapi memerlukan waktu $O(n)$ di setiap pencarian.
+
+**Rekomendasi Keputusan:**
+* **Gunakan Linear Search (Iteratif)** apabila:
+  * Ukuran data relatif kecil atau pencarian hanya dilakukan satu hingga beberapa kali saja (*one-off query*) pada data yang belum terurut, karena biaya total *sorting* + *Binary Search* ($O(n \log n) + O(\log n)$) lebih mahal dibanding sekali jalan $O(n)$.
+  * Data bersifat *write-heavy* (sangat sering ditambah/diubah sehingga biaya pengurutan ulang tidak sebanding dengan frekuensi pencarian).
+* **Gunakan Binary Search (Rekursif)** apabila:
+  * Sistem bersifat *read-heavy* seperti katalog aplikasi *streaming* nyata (data 45.000 film jarang berubah, tetapi dicari berulang kali oleh banyak pengguna).
+  * Biaya *Merge Sort* awal cukup dibayar satu kali (*amortized cost*), sehingga ribuan pencarian berikutnya berjalan jauh lebih efisien pada kompleksitas $O(\log n)$.
+
+**Implikasi Arsitektur:**  
+Penerapan **Strategy Pattern** (`SearchStrategy` & `MovieSearchContext`) memastikan sistem tetap modular dan memungkinkan pergantian strategi pencarian secara dinamis tanpa mengubah kode pemanggil.
 
 ---
 
 ## Anggota Kelompok
 
-* **Anggota 1:** `Ferdinan Hoyono` — `108082500022`
-* **Anggota 2:** `Keren Samuel Saapang` — `108082500028`
-* **Anggota 3:** `Syahril Farhan Shah` — `108082530004`
-* **Anggota 4:** `Riyan Dwi Cahyadi` — `108082500002`
+* **Ferdinan Hoyono** — 108082500022
+* **Keren Samuel Saapang** — 108082500028
+* **Syahril Farhan Shah** — 108082530004
+* **Riyan Dwi Cahyadi** — 108082500002
