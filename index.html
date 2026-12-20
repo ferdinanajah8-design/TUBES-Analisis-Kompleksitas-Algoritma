@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pencarian Katalog Film & Benchmark AKA</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <h1>Pencarian Katalog Film &amp; Benchmark Kompleksitas</h1>
+      <p>
+        Implementasi <strong>Strategy Pattern</strong> untuk perbandingan
+        <strong>Linear Search (Iteratif)</strong> vs <strong>Binary Search (Rekursif)</strong>
+        dengan <strong>Merge Sort Manual</strong> pada <em>The Movies Dataset</em>.
+      </p>
+    </header>
+
+    <!-- 1. Muat Dataset -->
+    <section class="card" aria-labelledby="dataset-heading">
+      <h2 id="dataset-heading" class="card-title">1. Sumber Dataset Film</h2>
+      <div class="dataset-controls">
+        <div class="field">
+          <label for="csvFile">Pilih File Dataset (movies_metadata.csv)</label>
+          <input type="file" id="csvFile" accept=".csv" />
+        </div>
+        <div class="dataset-stats">
+          <div class="stat-box">
+            <span class="stat-label">Total Film Termuat</span>
+            <strong id="totalMoviesStat">-</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Waktu Merge Sort Awal</span>
+            <strong id="sortTimeStat">-</strong>
+          </div>
+        </div>
+      </div>
+      <div id="datasetStatus" class="status-bar">
+        Silakan unggah file <strong>movies_metadata.csv</strong> untuk memuat kolom <code>title</code>, <code>genres</code>, dan <code>popularity</code>.
+      </div>
+    </section>
+
+    <!-- 2. Fitur Pencarian Katalog Film -->
+    <section class="card" aria-labelledby="search-heading">
+      <h2 id="search-heading" class="card-title">2. Pencarian Katalog Film</h2>
+      <form id="searchForm" class="search-controls">
+        <div class="field">
+          <label for="searchInput">Judul Film (Title)</label>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Contoh: Toy Story, Jumanji, Heat..."
+            autocomplete="off"
+            disabled
+          />
+        </div>
+
+        <div class="field">
+          <label for="algorithmSelect">Mode Algoritma (Strategy)</label>
+          <select id="algorithmSelect" disabled>
+            <option value="linear">Linear Search (Iteratif)</option>
+            <option value="binary">Binary Search (Rekursif)</option>
+          </select>
+        </div>
+
+        <div class="button-group">
+          <button type="submit" id="searchBtn" disabled>Cari Film</button>
+          <button type="button" id="randomTitleBtn" class="btn-secondary" disabled>Acak Judul</button>
+        </div>
+      </form>
+
+      <!-- Hasil Pencarian -->
+      <div id="searchResultBox" class="result-box hidden" aria-live="polite">
+        <div class="result-header">
+          <span id="resultBadge" class="badge">Status</span>
+          <span id="resultAlgorithm" class="result-meta-algo">-</span>
+        </div>
+
+        <div class="result-grid">
+          <div class="result-detail">
+            <h3 id="resultTitle">-</h3>
+            <p><strong>Genres:</strong> <span id="resultGenres">-</span></p>
+            <p><strong>Popularity:</strong> <span id="resultPopularity">-</span></p>
+            <p><strong>Indeks Data:</strong> <span id="resultIndex">-</span></p>
+          </div>
+
+          <div class="result-metrics">
+            <div class="metric-item">
+              <span class="metric-label">Jumlah Langkah / Perbandingan</span>
+              <strong id="resultComparisons" class="metric-value">0</strong>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Waktu Eksekusi</span>
+              <strong id="resultTime" class="metric-value">0.0000 ms</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Benchmark & Visualisasi Grafik -->
+    <section class="card" aria-labelledby="benchmark-heading">
+      <div class="section-header-row">
+        <h2 id="benchmark-heading" class="card-title">3. Pengujian Empiris (Best, Average, &amp; Worst Case)</h2>
+        <div class="export-actions">
+          <button type="button" id="exportCsvBtn" class="btn-secondary" disabled>Unduh Tabel (CSV)</button>
+          <button type="button" id="exportChartBtn" class="btn-secondary" disabled>Unduh Grafik (PNG)</button>
+        </div>
+      </div>
+
+      <div class="benchmark-controls">
+        <div class="field">
+          <label for="sizePresetSelect">Variasi Ukuran Data (N)</label>
+          <select id="sizePresetSelect" disabled>
+            <option value="standard">Standar TUBES (100, 200, 400, 600, 800, 1000)</option>
+            <option value="extended">Standar + Skala Besar (100 s.d. Seluruh Dataset)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="repeatInput">Jumlah Pengulangan / Kasus</label>
+          <input
+            type="number"
+            id="repeatInput"
+            value="2000"
+            min="100"
+            max="50000"
+            step="100"
+            disabled
+          />
+        </div>
+
+        <button type="button" id="runBenchmarkBtn" disabled>Jalankan Benchmark</button>
+      </div>
+
+      <div id="benchmarkStatus" class="status-bar">
+        Benchmark akan menjalankan sampling data asli dan menguji skenario <strong>Best Case</strong>, <strong>Average Case</strong>, dan <strong>Worst Case</strong> secara otomatis.
+      </div>
+
+      <!-- Tab Skenario Kasus -->
+      <div class="scenario-tabs" role="tablist" aria-label="Pilih Skenario Kasus">
+        <button type="button" class="tab-btn active" data-scenario="best" role="tab" aria-selected="true">
+          Best Case
+        </button>
+        <button type="button" class="tab-btn" data-scenario="average" role="tab" aria-selected="false">
+          Average Case
+        </button>
+        <button type="button" class="tab-btn" data-scenario="worst" role="tab" aria-selected="false">
+          Worst Case
+        </button>
+      </div>
+
+      <p id="scenarioDescription" class="scenario-desc">
+        <strong>Best Case:</strong> Target langsung ditemukan pada langkah perbandingan pertama (indeks awal untuk Linear Search, elemen tengah untuk Binary Search).
+      </p>
+
+      <!-- Tabel Hasil Pengujian -->
+      <div class="table-wrap">
+        <table id="benchmarkTable">
+          <thead>
+            <tr>
+              <th>Ukuran Data (N)</th>
+              <th>Merge Sort Manual (ms)</th>
+              <th>Linear Iteratif (ms)</th>
+              <th>Langkah Linear</th>
+              <th>Binary Rekursif (ms)</th>
+              <th>Langkah Binary</th>
+            </tr>
+          </thead>
+          <tbody id="benchmarkBody">
+            <tr>
+              <td colspan="6" class="empty-row">Belum ada data pengujian.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Grafik Waktu Eksekusi vs Ukuran Data -->
+      <div class="chart-section">
+        <h3 id="chartTitle" class="sub-title">Grafik Waktu Eksekusi vs Ukuran Data — Best Case</h3>
+        <canvas id="timeChart" width="912" height="380"></canvas>
+      </div>
+    </section>
+  </div>
+
+  <!-- Memuat modul JavaScript secara berurutan agar tetap berjalan tanpa server lokal -->
+  <script src="js/csvParser.js"></script>
+  <script src="js/mergeSort.js"></script>
+  <script src="js/searchStrategy.js"></script>
+  <script src="js/benchmark.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
