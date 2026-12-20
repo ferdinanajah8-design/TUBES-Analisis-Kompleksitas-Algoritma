@@ -3,7 +3,7 @@
 Aplikasi web sederhana untuk mensimulasikan fitur pencarian judul film pada katalog *streaming* (*The Movies Dataset*, 45.460 film) sekaligus membandingkan performa empiris **Linear Search (Iteratif)** dan **Binary Search (Rekursif)** menggunakan **Strategy Pattern** dan **Merge Sort Manual**.
 
 > **User Story:**  
-> *"Sebagai pengguna aplikasi streaming, saya ingin mencari film berdasarkan title dari 45.000 film, sehingga saya bisa memastikan film yang dicari tersedia di katalog."*
+> *"Sebagai pengguna aplikasi streaming, saya ingin mencari film berdasarkan title dari 45.460 film, sehingga saya bisa memastikan film yang dicari tersedia di katalog."*
 
 ---
 
