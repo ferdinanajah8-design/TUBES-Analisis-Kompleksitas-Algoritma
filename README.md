@@ -33,7 +33,7 @@ Aplikasi web sederhana untuk mensimulasikan fitur pencarian judul film pada kata
 ## Struktur Direktori
 
 ```text
-tubes-aka-film/
+TUBES-Analisis-Kompleksitas-Algoritma/
 ├── README.md
 ├── index.html
 ├── styles.css
