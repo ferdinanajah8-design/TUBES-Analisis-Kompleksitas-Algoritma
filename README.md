@@ -8,12 +8,14 @@ Pencarian Katalog Film berdasarkan Judul dengan Linear Search (Iteratif) vs Bina
 
 ## 2. Anggota Kelompok
 
+## 2. Anggota Kelompok
+
 | NIM | Nama Lengkap | Kontribusi |
 | --- | --- | --- |
-| 108082500022 | Ferdinan Hoyono | - |
-| 108082500028 | Keren Samuel Saapang | - |
-| 108082500002 | Riyan Dwi Cahyadi | - |
-| 108082530004 | Syahril Farhan Shah | - |
+| 108082500022 | Ferdinan Hoyono | Modul `benchmark.js`, pengujian empiris & ekspor CSV, serta Bab IV dan Lampiran B |
+| 108082500028 | Keren Samuel Saapang | Arsitektur modular, `searchStrategy.js`, `mergeSort.js`, `app.js`, serta Bab I, III (3.2–3.3), V (5.3), & penyelarasan dokumen |
+| 108082500002 | Riyan Dwi Cahyadi | Modul grafik `chart.js`, diagram UML/alur, *screenshot* demo, serta Bab V (5.1–5.2), VI, & Lampiran A dan C |
+| 108082530004 | Syahril Farhan Shah | Parser CSV (`csvParser.js`), validasi dataset, antarmuka (`index.html`, `styles.css`), serta Bab II, III (3.1 & 3.4), & Daftar Pustaka |
 
 ## 3. Deskripsi Studi Kasus
 Kami membangun aplikasi berbasis web (*HTML, CSS, dan JavaScript murni*) yang mensimulasikan fitur pencarian judul film pada katalog layanan *streaming* menggunakan **The Movies Dataset** (`movies_metadata.csv`, dengan 45.460 film valid). Aplikasi ini mengimplementasikan algoritma **Linear Search (Iteratif)** dan **Binary Search (Rekursif)** secara manual menggunakan arsitektur **Strategy Pattern** (`SearchStrategy` & `MovieSearchContext`), dilengkapi **Merge Sort manual** sebagai tahap *preprocessing* pengurutan data tanpa fungsi `sort()`, `find()`, atau `indexOf()` bawaan.
