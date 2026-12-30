@@ -110,7 +110,7 @@ class BinarySearchStrategy extends SearchStrategy {
 ```
 
 ### 4.3 Alasan Pemilihan
-*Linear Search* (iteratif) dipilih sebagai *baseline* karena kesederhanaannya, kebutuhan ruang konstan $O(1)$, dan kemampuannya langsung berjalan pada data mentah tanpa biaya pengurutan awal. Sebaliknya, *Binary Search* (rekursif) dipilih karena karakteristik katalog layanan *streaming* berskala besar (~45.460 film) yang bersifat *read-heavy* (data jarang berubah, tetapi dicari berulang kali). Dengan mengurutkan data sekali di awal menggunakan *Merge Sort manual* ($O(n \log n)$), seluruh pencarian berikutnya dapat berjalan dalam $O(\log n)$. Penerapan **Strategy Pattern** (`SearchStrategy` & `MovieSearchContext`) memastikan kedua algoritma dapat ditukar secara dinamis tanpa mengubah kode pemanggil di `app.js` maupun `benchmark.js`.
+*Linear Search* (iteratif) dipilih sebagai *baseline* karena kesederhanaannya, kebutuhan ruang konstan $O(1)$, dan kemampuannya langsung berjalan pada data mentah tanpa biaya pengurutan awal. Sebaliknya, *Binary Search* (rekursif) dipilih karena karakteristik katalog layanan *streaming* berskala besar (~45.460 film) yang bersifat *read-heavy* (data jarang berubah, tetapi dicari berulang kali). Dengan mengurutkan data sekali di awal menggunakan *Merge Sort* manual ( $O(n \log n)$ ), seluruh pencarian berikutnya dapat berjalan dalam $O(\log n)$. Penerapan **Strategy Pattern** (`SearchStrategy` & `MovieSearchContext`) memastikan kedua algoritma dapat ditukar secara dinamis tanpa mengubah kode pemanggil di `app.js` maupun `benchmark.js`.
 
 ## 5. Cara Menjalankan Aplikasi
 Aplikasi ini dibangun dengan HTML, CSS, dan JavaScript murni tanpa memerlukan instalasi *dependency* atau proses *build*.
@@ -152,7 +152,7 @@ TUBES-Analisis-Kompleksitas-Algoritma/
 ## 6. Screenshot Aplikasi
 Simpan gambar hasil tangkapan layar di folder `screenshots/`, lalu tampilkan:
 
-![Tampilan utama dan Linear Search](screenshots/tampilan-utama-satu.png)
+![Tampilan utama dan Linear Search](screenshots/tampilan-utama.png)
 ![Hasil pencarian Binary Search](screenshots/hasil-binary-search.png)
 ![Hasil pengukuran benchmark](screenshots/hasil-pengukuran.png)
 
